@@ -9,9 +9,9 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: subosito/flutter-action@v2
         with:
@@ -37,7 +37,7 @@ jobs:
           zip -r -9 DocSnap-unsigned.ipa Payload
 
       - name: Upload Unsigned iOS IPA Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docsnap-ios-unsigned-ipa
           path: build/ios/ipa-unsigned/DocSnap-unsigned.ipa
